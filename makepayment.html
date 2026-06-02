@@ -1,0 +1,22 @@
+{%extends "masterpage.html"%}
+
+{%block content%}
+
+{%if "message" in request.args%}
+ <div class="alert alert-success">
+  <strong>{{request.args["message"]}}</strong>
+ </div>
+{%endif%}
+
+<form method="post">
+  <table class="table" style = "display:flex; justify-content : center;">
+    <tr><td>Enter Card No</td><td><input type="text" name="card_no" class="form-control" required/></td></tr>
+    <tr><td>Enter CVV No</td><td><input type="text" name="cvv" class="form-control" required/></td></tr>
+    <tr><td>Enter Expiry</td><td><input type="text" name="expiry" class="form-control" required/></td></tr>
+    <tr><td>Total Amount</td><td><input type="text" name="amount" class="form-control"
+      readonly value = "{{session['total']}}"/></td></tr>
+    
+    <tr><td><button class="btn btn-danger" type="submit" > Make Payment</button></td></tr>
+  </table>
+</form>
+{%endblock%}

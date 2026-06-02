@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width-device-width, intial-scale=1.0">
+    <title>Document</title>
+    <style>
+      body
+      {
+        background-color:antiquewhite;
+      }
+    </style>
+</head>
+<body>
+    <center>
+      <h1>Show All Categories</h1>
+      <a href="/addCategory">Add New Category</a>
+      <hr/>
+      <table border="1">
+          <tr><th>Cid</th><th>Category Name</th><th>Edit</th><th>Delete</th></tr>
+          {%for cat in cats%}
+          <tr>
+            <td>{{cat[0]}}</td>
+            <td>{{cat[1]}}</td>
+            <td><a href="/editCategory/{{cat[0]}}">
+                <input type="button" value="Edit"/></a></td>
+            
+            <td><a href="/deleteCategory/{{cat[0]}}">
+                <input type="button" value="Delete"/></a></td>
+            
+          </tr> 
+          {%endfor%}     
+
+      </table>
+    
+    </center>
+    
+  </body>
+  </html>

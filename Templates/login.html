@@ -1,0 +1,36 @@
+{%extends "homepage.html"%}
+
+{%block content%}
+<div class="container">
+
+  <div class="alert alert-info">
+    <strong>{{message}}</strong>
+  </div>
+
+  <form method="post">
+    <div class="panel panel-primary">
+      <div class="panel-heading">Login</div>
+      <div class="panel-body">
+
+        <table class="table">
+          <tr>
+            <td>Login Id</td>
+            <td><input type="text" name="uname" class="form-control"/></td>
+          </tr>
+
+          <tr>
+            <td>Password</td>
+            <td><input type="password" name="pwd" class="form-control"/></td>    
+          </tr>
+        </table>
+
+      </div>
+
+      <div class="panel-footer">
+        <button class="btn btn-success" type="submit">Login</button>
+      </div>
+
+    </div>
+  </form>
+</div>
+{%endblock%}

@@ -1,0 +1,71 @@
+{% extends "homepage.html" %}
+
+{% block content %}
+
+<table class="table">
+  <tr>
+    <th>Name</th>
+    <th>Description</th>
+    <th>Price</th>
+    <th>Image</th>
+    <th>Qty</th>
+    <th>Subtotal</th>
+  </tr>
+
+  {% for item in items %}
+  <tr>
+    <td>{{item[0]}}</td>
+    <td>{{item[1]}}</td>
+    <td>{{item[2]}}</td>
+
+    <td>
+      <img src="{{ url_for('static', filename=item[3]) }}" width="100">
+    </td>
+
+    <!-- ✅ Quantity buttons horizontal -->
+    <td>
+      <div style="display:flex; align-items:center; gap:8px;">
+
+        <button class="btn btn-success" type="button"
+        onclick="decrement('{{loop.index}}')"> - </button>
+
+        <input type="text"
+        id="qty_{{loop.index}}" 
+        class="form-control"
+        style="width:60px; text-align:center;"
+        name="qty" 
+        value="{{item[4]}}" 
+        readonly/>
+
+        <button class="btn btn-success" type="button"
+        onclick="increment('{{loop.index}}')"> + </button>
+
+      </div>
+    </td>
+
+    <td>{{item[5]}}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<hr/>
+<h2>Total bill : {{session["total"]}}</h2>
+
+<!-- ✅ JavaScript -->
+<script>
+function increment(id){
+    let qtyInput = document.getElementById("qty_" + id);
+    let qty = parseInt(qtyInput.value) || 0;
+    qtyInput.value = qty + 1;
+}
+
+function decrement(id){
+    let qtyInput = document.getElementById("qty_" + id);
+    let qty = parseInt(qtyInput.value) || 0;
+    if(qty > 1){
+        qtyInput.value = qty - 1;
+    }
+}
+</script>
+
+{% endblock %}

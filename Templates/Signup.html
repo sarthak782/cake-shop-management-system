@@ -1,0 +1,41 @@
+{%extends "homepage.html"%}
+
+{%block content%}
+<div class="container">
+
+  {% if message %}
+  <div class="alert alert-info">
+    <strong>{{message}}</strong>
+  </div>
+  {% endif %}
+     
+  <form method="post">
+    <div class="panel panel-primary">
+      <div class="panel-heading">Sign Up</div>
+      <div class="panel-body">
+
+        <table class="table">
+          
+          <tr>
+            <td>Login Id</td>
+            <td><input type="text" name="uname" class="form-control"/></td>
+          </tr>
+
+          <tr>
+            <td>Password</td>
+            <td>
+              <input type="password" name="pwd" class="form-control"/>
+            </td>
+          </tr>
+
+        </table>
+      </div>
+
+      <div class="panel-footer">
+        <button class="btn btn-danger" type="submit">Sign Up</button>
+      </div>
+
+    </div>
+  </form>
+</div>
+{%endblock%}

@@ -1,0 +1,93 @@
+ create database MyCakeShopdb;
+
+ 
+ use MyCakeShopdb;
+Database changed
+
+mysql> create table Category (cid int primary key auto_increment,
+    -> cat_name varchar(20));
+Query OK, 0 rows affected (0.19 sec)
+
+
+
+create table Cake(cakeid int primary key auto_increment,
+    -> cake_name varchar(20),
+    -> description varchar(100),
+    -> price float,
+    -> image_url varchar(100),
+    -> cid int);
+Query OK, 0 rows affected (0.05 sec)
+
+ alter table Cake and foreign key(cid) references category(cid);
+
+
+
+ #to check whether data is store or not in the database
+ select * from cake;
+
+
+ select c.cakeid,c.cake_name,c.description,c.price,c.image_url,cat.cid,cat.cat_name
+    -> from cake c inner join category cat
+    -> on c.cid = cat.cid;
+
+
+
+    create view cat_cake_vw as (
+    -> select c.cakeid,c.cake_name,c.description,c.price,c.image_url,cat.cid,cat.cat_name
+    -> from cake c inner join category cat
+    -> on c.cid = cat.cid);
+
+
+    to see the view parts
+    select * from cat_cake_vw;
+
+
+
+    create table adminlogin (username varchar(20) primary key,password varchar(20));
+
+    insert into adminlogin values ('admin1','admin@123');
+
+
+     insert into adminlogin values ('admin2','admin@123');
+
+    select count(*) from adminLogin where username='admin1' and passwaord= 'admin1@123';
+
+
+     use mycakeshopdb;
+Database changed
+mysql> create table UserInfo(username varchar(20) primary key,
+    -> passward varchar(20));
+Query OK, 0 rows affected (0.11 sec) 
+
+
+mysql> create table Mycart (id int primary key auto_increment,
+    -> cake_id int,
+    -> username varchar(20),
+    -> qty int);
+Query OK, 0 rows affected (0.07 sec)
+
+
+create view cart_vw as
+    -> (
+    -> select c.cakeid,c.cake_name,c.description,c.price,c.image_url,
+    ->     m.qty,m.username,c.price * m.qty "subtotal" from cake
+    ->     c inner join mycart m
+    ->      on c.cakeid = m.cake_id);
+Query OK, 0 rows affected (0.11 sec)
+
+
+mysql> select sum(subtotal) from cart_vw;
+
+
+mysql> select count(subtotal),sum(subtotal) from cart_vw;
+
+
+create table Payment(cardno varchar(4),cvv varchar(4),
+    -> expiry varchar(10),amount float);
+Query OK, 0 rows affected (0.38 sec)
+
+mysql> insert into payment values ('111','111','12/2030',10000);
+Query OK, 1 row affected (0.25 sec)
+
+mysql> insert into payment values ('222','222','12/2030',10000);
+Query OK, 1 row affected (0.01 sec)

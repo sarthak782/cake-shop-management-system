@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <!-- FIX: width=device-width (you wrote width-device-width) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Cake</title>
+    <style>
+      body {
+        background-color: antiquewhite;
+      }
+    </style>
+  </head>
+  <body>
+    <center>
+      <h1>Add New Cake</h1>
+      <hr>
+    </center>
+
+    <!-- FORM -->
+    <!-- FIX: enctype required for file upload -->
+    <form method="POST" enctype="multipart/form-data">
+      <table border="1">
+
+        <tr>
+          <td>Cake Name</td>
+          <td><input type="text" name="cake_name" required></td>
+        </tr>
+
+        <tr>
+          <td>Description</td>
+          <td><input type="text" name="description" required></td>
+        </tr>
+
+        <tr>
+          <td>Price</td>
+          <!-- FIX: better to use number -->
+          <td><input type="number" name="price" required></td>
+        </tr>
+        
+        <tr>
+          <td>Cake Image</td>
+          <!-- FIX: accept only images -->
+          <td><input type="file" name="image_url" accept="image/*" required></td>
+        </tr>
+        
+        <tr>
+          <td>Select Category</td>
+          <td>
+            <!-- FIX: required + default option -->
+            <select name="cid" required>
+              <option value="">-- Select Category --</option>
+
+              {% for cat in cats %}
+                <!-- FIX: correct spacing syntax -->
+                <option value="{{ cat[0] }}">{{ cat[1] }}</option>
+              {% endfor %}
+
+            </select>
+          </td>
+        </tr>                
+
+        <tr>
+          <td></td>
+          <td><input type="submit" value="Add Cake"></td>
+        </tr>   
+
+      </table>
+    </form>
+  </body>
+</html>
